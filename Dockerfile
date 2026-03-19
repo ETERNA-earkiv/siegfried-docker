@@ -1,0 +1,19 @@
+FROM golang:1.26.0-alpine
+ARG SIEGFRIED_VERSION=latest
+ARG SIEGFRIED_USER="siegfried"
+ARG SIEGFRIED_UID="1000"
+
+RUN adduser -u "$SIEGFRIED_UID" -S "$SIEGFRIED_USER" -h /home/siegfried/;
+USER "$SIEGFRIED_UID"
+
+RUN go install github.com/richardlehane/siegfried/cmd/sf@${SIEGFRIED_VERSION}
+RUN sf -update
+
+ENV SIEGFRIED_HOST=0.0.0.0
+ENV SIEGFRIED_PORT=5138
+ENV USER="$SIEGFRIED_USER"
+ENV HOME="/home/$SIEGFRIED_USER/"
+
+EXPOSE ${SIEGFRIED_PORT}
+
+CMD sf -serve ${SIEGFRIED_HOST}:${SIEGFRIED_PORT}
