@@ -3,7 +3,8 @@ ARG SIEGFRIED_VERSION=latest
 ARG SIEGFRIED_USER="siegfried"
 ARG SIEGFRIED_UID="1000"
 
-RUN adduser -u "$SIEGFRIED_UID" -S "$SIEGFRIED_USER" -h /home/siegfried/;
+RUN apk add --no-cache git && \
+    adduser -u "$SIEGFRIED_UID" -S "$SIEGFRIED_USER" -h /home/siegfried/
 USER "$SIEGFRIED_UID"
 
 RUN go install github.com/richardlehane/siegfried/cmd/sf@${SIEGFRIED_VERSION}

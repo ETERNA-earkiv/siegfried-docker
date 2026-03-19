@@ -5,7 +5,7 @@ on:
     inputs:
       version:
         required: true
-        description: Version to build
+        description: "Version to build (e.g. 1.11.4, without the 'v' prefix)"
 
 jobs:
   build:
@@ -31,5 +31,6 @@ jobs:
           build-args: SIEGFRIED_VERSION=v${{ github.event.inputs.version }}
           tags: |
             ghcr.io/eterna-earkiv/siegfried:v${{ github.event.inputs.version }}
+            ghcr.io/eterna-earkiv/siegfried:latest
       - name: Image digest
         run: echo ${{ steps.docker_build.outputs.digest }}
